@@ -13,6 +13,7 @@ import {
   PanelTop,
   Puzzle,
   Settings2,
+  Users,
   Waypoints,
 } from "lucide-react";
 import type { Snapshot } from "@agent-hud/protocol";
@@ -92,6 +93,14 @@ const builtInPages = (
     description: t(
       "What Agent HUD does with each agent: messages, approvals and quota.",
     ),
+    group: "agents",
+  },
+  {
+    id: "collaboration",
+    label: "协作规则与默认配置",
+    icon: Users,
+    color: "#34c759",
+    description: "默认 Agent/模型、全局角色分工、Agent 独立规则与项目级规则。",
     group: "agents",
   },
   {

@@ -41,6 +41,8 @@ mod tray;
 mod web_sign_in;
 mod window_caption;
 mod window_events;
+mod workbench;
+mod workflows;
 
 use service::Service;
 
@@ -157,6 +159,8 @@ pub fn run_with_options(
                 coordinator::hud_update_notice,
                 coordinator::open_update,
                 web_sign_in::web_sign_in,
+                workbench::workbench_request,
+                workflows::workflow_request,
             ];
             // A sign-in window shows another site's page: none of Agent
             // HUD's commands answer it, whatever its capabilities say.
@@ -262,6 +266,16 @@ pub fn run_with_options(
             // agent, adding what is missing.
             launch_check::run(app.handle());
             inspect::install(app.handle(), app.state::<AppState>().demo)?;
+            let wf_dir = agent_hud_runtime::local_tools_directory()?;
+            let wf_dir = if app.state::<AppState>().demo {
+                wf_dir.join("demo-run")
+            } else {
+                wf_dir
+            };
+            app.manage(workflows::WorkflowCoordinator::start(
+                app.handle().clone(),
+                wf_dir,
+            )?);
             app.manage(hud::HudWindows::default());
             app.manage(auxiliary::AuxiliaryWindows::default());
             app.manage(tray::TrayState::default());
@@ -292,6 +306,9 @@ pub fn run_with_options(
                 coordinator::stop(app);
                 screens::shutdown(app);
                 inspect::shutdown(app);
+                if let Some(workflows) = app.try_state::<workflows::WorkflowCoordinator>() {
+                    workflows.stop();
+                }
                 if let Some(service) = app.try_state::<Service>() {
                     service.stop();
                 }

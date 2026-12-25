@@ -17,6 +17,7 @@ import { LocalNetworkPane } from "./settings/LocalNetworkPane";
 import { PricesPane } from "./settings/PricesPane";
 import { HooksSettings } from "./settings/HooksSettings";
 import { AgentsPage } from "./settings/brands/AgentsPage";
+import { CollaborationPane } from "./settings/CollaborationPane";
 import { RelaysPane } from "./settings/RelaysPane";
 import { UpdatesPane } from "./settings/UpdatesPane";
 import type { SettingsPaneProps } from "./settings/SettingsPrimitives";
@@ -73,6 +74,7 @@ export default function SettingsPane({
   if (page === "prices") return <PricesPane {...settingsProps} />;
   if (page === "relays") return <RelaysPane {...settingsProps} />;
   if (page === "hooks-settings") return <HooksSettings {...settingsProps} />;
+  if (page === "collaboration") return <CollaborationPane />;
   if (page === "agents")
     return (
       <AgentsPage
