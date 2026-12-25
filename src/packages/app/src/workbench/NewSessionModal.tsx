@@ -214,8 +214,8 @@ export function NewSessionModal({
             className={`wb-tab ${mode === "workflow" ? "is-active" : ""}`}
             onClick={() => setMode("workflow")}
           >
-            <Workflow size={12} style={{ marginRight: 4, verticalAlign: -1 }} />
-            多 Agent 协作工作流
+            <Workflow size={12} />
+            <span>多 Agent 协作工作流</span>
           </button>
         </div>
 

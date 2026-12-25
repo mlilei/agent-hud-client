@@ -67,8 +67,8 @@ export function WorkflowRunView({
               style={{ height: 28 }}
               onClick={() => void act(onPause, "已暂停工作流")}
             >
-              <Pause size={13} style={{ marginRight: 4, verticalAlign: -2 }} />
-              暂停
+              <Pause size={13} />
+              <span>暂停</span>
             </button>
           )}
           {run.status === "paused" && (
@@ -116,8 +116,8 @@ export function WorkflowRunView({
               style={{ alignSelf: "flex-start", height: 26, fontSize: 11.5 }}
               onClick={() => onOpenSession(run.sourceSessionId!)}
             >
-              <ExternalLink size={12} style={{ marginRight: 4, verticalAlign: -1 }} />
-              查看发起会话
+              <ExternalLink size={12} />
+              <span>查看发起会话</span>
             </button>
           )}
         </div>

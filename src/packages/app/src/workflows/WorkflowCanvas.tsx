@@ -111,8 +111,8 @@ export function WorkflowCanvas({
           style={{ height: 28 }}
           onClick={() => onAddStage("agent")}
         >
-          <Plus size={13} style={{ verticalAlign: -2, marginRight: 4 }} />
-          添加 Agent 阶段
+          <Plus size={13} />
+          <span>添加 Agent 阶段</span>
         </button>
         <button
           type="button"
@@ -120,8 +120,8 @@ export function WorkflowCanvas({
           style={{ height: 28 }}
           onClick={() => onAddStage("human_gate")}
         >
-          <ShieldCheck size={13} style={{ verticalAlign: -2, marginRight: 4 }} />
-          添加人工确认节点
+          <ShieldCheck size={13} />
+          <span>添加人工确认节点</span>
         </button>
         <button
           type="button"
@@ -129,10 +129,13 @@ export function WorkflowCanvas({
           style={{ height: 28 }}
           onClick={onAutoLayout}
         >
-          <LayoutGrid size={13} style={{ verticalAlign: -2, marginRight: 4 }} />
-          自动排布
+          <LayoutGrid size={13} />
+          <span>自动排布</span>
         </button>
-        <span style={{ fontSize: 11.5, color: "var(--wb-text-muted)", marginLeft: "auto" }}>
+        <span
+          className="wf-canvas-hint"
+          title="拖拽节点可调整排布；点击节点在右侧编辑详细规则与退回分支"
+        >
           拖拽节点可调整排布；点击节点在右侧编辑详细规则与退回分支
         </span>
       </div>

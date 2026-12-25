@@ -114,8 +114,8 @@ export function StageInspector({
             style={{ height: 26 }}
             onClick={() => setMode("form")}
           >
-            <SlidersHorizontal size={12} style={{ marginRight: 4, verticalAlign: -1 }} />
-            表单视图
+            <SlidersHorizontal size={12} />
+            <span>表单视图</span>
           </button>
         </div>
         <textarea
@@ -143,8 +143,8 @@ export function StageInspector({
             style={{ height: 26 }}
             onClick={openJson}
           >
-            <Code2 size={12} style={{ marginRight: 4, verticalAlign: -1 }} />
-            JSON
+            <Code2 size={12} />
+            <span>JSON</span>
           </button>
         </div>
         <div style={{ fontSize: 12, color: "var(--wb-text-secondary)" }}>

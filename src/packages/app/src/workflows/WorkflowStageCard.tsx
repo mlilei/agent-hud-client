@@ -161,8 +161,8 @@ export function WorkflowStageCard({
               style={{ height: 24, padding: "0 8px", fontSize: 11 }}
               onClick={() => onOpenSession(stage.sessionId!)}
             >
-              <ExternalLink size={11} style={{ marginRight: 4, verticalAlign: -1 }} />
-              进入会话
+              <ExternalLink size={11} />
+              <span>进入会话</span>
             </button>
           )}
         </div>
@@ -261,8 +261,8 @@ export function WorkflowStageCard({
             disabled={busy}
             onClick={() => setReassignOpen((v) => !v)}
           >
-            <UserCog size={13} style={{ marginRight: 4, verticalAlign: -2 }} />
-            改派 Agent / 模型
+            <UserCog size={13} />
+            <span>改派 Agent / 模型</span>
           </button>
         )}
 
@@ -274,8 +274,8 @@ export function WorkflowStageCard({
             disabled={busy}
             onClick={() => void runAction(onSkip)}
           >
-            <SkipForward size={13} style={{ marginRight: 4, verticalAlign: -2 }} />
-            跳过
+            <SkipForward size={13} />
+            <span>跳过</span>
           </button>
         )}
       </div>

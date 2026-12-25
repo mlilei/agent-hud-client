@@ -261,12 +261,12 @@ export function WorkflowsPage({
                       void onToggleTemplate(draft.id, next);
                     }}
                   >
-                    <Power size={13} style={{ marginRight: 4, verticalAlign: -2 }} />
-                    {draft.enabled ? "已启用" : "已停用"}
+                    <Power size={13} />
+                    <span>{draft.enabled ? "已启用" : "已停用"}</span>
                   </button>
                   <button
                     type="button"
-                    className="wb-btn-secondary"
+                    className="wb-btn-secondary is-icon-only"
                     style={{ height: 28 }}
                     title="复制模板"
                     onClick={() => {
@@ -282,7 +282,7 @@ export function WorkflowsPage({
                   </button>
                   <button
                     type="button"
-                    className="wb-btn-secondary"
+                    className="wb-btn-secondary is-icon-only"
                     style={{ height: 28, color: "var(--wb-red)" }}
                     title="删除模板"
                     onClick={() => {
@@ -303,8 +303,8 @@ export function WorkflowsPage({
                 style={{ height: 28 }}
                 onClick={() => void handleSave()}
               >
-                <Save size={13} style={{ marginRight: 4, verticalAlign: -2 }} />
-                保存
+                <Save size={13} />
+                <span>保存</span>
               </button>
               <button
                 type="button"
